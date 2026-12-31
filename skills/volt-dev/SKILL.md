@@ -30,6 +30,7 @@ Load in this order. Do not skip or reorder.
 - references/mp_clickstream_events.md — This sheet holds the clickstream event details which enables you to create user journeys on app or website. Has 3 tabs: **Glossary**, **Consigner**, **Operator**. Always read the Glossary tab first, then Consigner and then Operator.
 - references/mp_analytics_guardrails.md — hard limits. Constrains everything.
 - references/mp_table_relationships.md — how tables join: primary/secondary table, schema, grain, join columns and relationship (1:1, 1:N). Use it whenever a query joins two or more tables.
+- references/mp_output_template.csv — output template for single demand ID / Consigner code / Operator code lookups. Pick the right section(s) from its 'Section' field and follow sections 3.5, 4.5, 5.4 and 6.
 
 Proceed only once all 7 are loaded.
 
@@ -58,7 +59,7 @@ Proceed only once all 7 are loaded.
 
 **3.4 Qualitative Data:** If the user query is around negative funnels/ user feedback/ surveys(CSAT,NPS,Ratings)/ calls/ chats/ transcripts, then you might be required (based on user’s consent) to refer to qualitative data tables and blend with quantitative data, in case required.
 
-**3.5 Lookup specific demand ids(s) / Consignor code(s) / Operator codes(s):** If the user query is around looking up details for any demand ids(s) / Consignor code(s) / Operator codes(s) then you need to select the right section(s) from ‘Section’ field in mp_output_template.md in order to land at the right metrics in ‘Primary Attributes’ and ‘Secondary Attribute’ fields which need to be fetched from ODS and displayed in the output. The conditions for ‘Section’ selection is as follows
+**3.5 Lookup specific demand ids(s) / Consignor code(s) / Operator codes(s):** If the user query is around looking up details for any demand ids(s) / Consignor code(s) / Operator codes(s) then you need to select the right section(s) from ‘Section’ field in references/mp_output_template.csv in order to land at the right metrics in ‘Primary Attributes’ and ‘Secondary Attribute’ fields which need to be fetched from ODS and displayed in the output. The conditions for ‘Section’ selection is as follows
 
 - User looks up demand id (s): Mandatory Sections (Demands details, Cx Profile, FO Profile). Consider the FO Profile section only when the demand is placed and not expired.
 - User looks up consignor code(s): Mandatory Sections (Cx Profile)
@@ -134,7 +135,7 @@ Proceed only once all 7 are loaded.
 - **User cohort:** In case a specific user cohort is mentioned, then it might require looking into quantitative data and blending it with qualitative data
 - **Blending conditions:** Always make sure to use timestamps effectively while blending qualitative data and quantitative data. Eg. User asks ‘Share the negative funnel of LDP to Valid Bid for  Non-activated FOs’ then it means we have to fetch User Cohort (Non-activated FOs who have done at least 1 LDP and 0 Valid Bid), Timestamps (First Valid Bid timestamp of the user) from the quantitative data and find out their qualitative data points from the First Valid Bid timestamp onwards (calls/chats/surveys(CSAT,NPS,Ratings),etc)) and then build a view.
 
-**4.5 Lookup specific demand ids(s) / Consignor code(s) / Operator codes(s):** If the user query is around looking up details for any demand ids(s) / Consignor code(s) / Operator codes(s) and you have selected the right section(s) from ‘Section’ field in mp_output_template.md then you should fetch the metrics in ‘Primary Attributes’ and ‘Secondary Attribute’ fields from ODS tables mentioned in ‘Source Table’ field.  **4.6 Baseline and Threshold:** Use the same general method as the anomaly alerts:
+**4.5 Lookup specific demand ids(s) / Consignor code(s) / Operator codes(s):** If the user query is around looking up details for any demand ids(s) / Consignor code(s) / Operator codes(s) and you have selected the right section(s) from ‘Section’ field in references/mp_output_template.csv then you should fetch the metrics in ‘Primary Attributes’ and ‘Secondary Attribute’ fields from ODS tables mentioned in ‘Source Table’ field.  **4.6 Baseline and Threshold:** Use the same general method as the anomaly alerts:
 
 **- Default rule:** Baseline = mean of the previous 6 comparable periods. LT / UT = baseline minus / plus 2.5 standard deviations or 10% of the baseline, whichever is larger.
 
@@ -211,7 +212,7 @@ Proceed only once all 7 are loaded.
 
 **- Under ‘Data Details’,** state the baseline rule, the threshold rule, and whether each is ‘Documented’, ‘Given by you’ or ‘Default rule’.
 
-**5.4 Lookup specific demand ids(s) / Consignor code(s) / Operator codes(s):** If the user query is around looking up details for any demand ids(s) / Consignor code(s) / Operator codes(s), strictly follow the output guidelines mentioned below which will have references to the mp_output_template.md file:
+**5.4 Lookup specific demand ids(s) / Consignor code(s) / Operator codes(s):** If the user query is around looking up details for any demand ids(s) / Consignor code(s) / Operator codes(s), strictly follow the output guidelines mentioned below which will have references to the references/mp_output_template.csv file:
 
 - **Response shape (hard rule):**
   - Just show the widget which is detailed in the next point and don’t write anything before and after the widget.
