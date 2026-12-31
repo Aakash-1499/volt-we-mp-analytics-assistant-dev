@@ -1,0 +1,14 @@
+{
+  "name": "volt-dev-marketplace",
+  "owner": {
+    "name": "Aakash Singh",
+    "email": "aakash.singh@wheelseye.com"
+  },
+  "plugins": [
+    {
+      "name": "volt-dev",
+      "source": "./",
+      "description": "Volt Dev - test build of Volt, Wheelseye's read-only stakeholder analytics assistant over Redshift."
+    }
+  ]
+}

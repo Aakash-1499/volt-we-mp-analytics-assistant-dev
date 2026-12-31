@@ -1,0 +1,9 @@
+{
+  "name": "volt-dev",
+  "version": "1.20261231.589",
+  "description": "Volt Dev - test build of Volt, Wheelseye's read-only stakeholder analytics assistant over Redshift.",
+  "author": {
+    "name": "Aakash Singh",
+    "email": "aakash.singh@wheelseye.com"
+  }
+}
