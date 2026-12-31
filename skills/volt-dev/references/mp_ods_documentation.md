@@ -1162,7 +1162,7 @@ Columns (Description pulled from Glossary via VLOOKUP)
 | 42 | consigner_gtr | Consigner share in Gross Take Rate |  | — | USE |
 | 43 | consigner_ntr | Consigner share in Net Take Rate (Consigner share in Gross Take Rate - Discounts) |  | — | USE |
 | 44 | operator_ntr | Operator share in Gross Take Rate / Net Take Rate |  | — | USE |
-| 45 | replacement_cost |  |  | — | USE |
+| 45 | replacement_cost | This is difference in operator fares of first and latest consignments. This is relevant for demands with multiple conignments. |  | — | USE |
 | 46 | predicted_rate_flag | Indicates if predicted price exists (1 = Yes, 0 = No). |  | — | USE |
 | 47 | supply_l1 | Lower end of the supply fare range. |  | — | USE |
 | 48 | supply_l2 | Predicted supply fare for the given ODVT. |  | — | USE |
@@ -1210,10 +1210,6 @@ Columns (Description pulled from Glossary via VLOOKUP)
 | 21 | delivered_flag | 1 = trip ended. | 10895 |  | USE |
 | 22 | trip_flag | Indicates if the demand resulted in a trip (1 = Yes, 0 = No) | 11131 |  | USE |
 | 23 | data_upto | Data is complete up to this time. Use it only to check freshness. | 46322.415972222225 |  | DNU |
-
-## 29_fact_dialer_transcripts
-
-#REF! (Cannot find range or sheet for imported range.)
 
 ## 30_dim_consigners
 
@@ -1792,9 +1788,9 @@ Columns (Description pulled from Glossary via VLOOKUP)
 | 5 | trip_group | <= 3 trips or > 3 trips: completed trips in the 60 days up to and including the last trip date. |  |  | USE |
 | 6 | update_time | When operator_segment was last set or changed. |  |  | USE |
 | 7 | last_trip_time | Timestamp of the consigner's most recent completed trip prior to (or as of) this demand |  |  | USE |
-| 8 | return_rate |  |  |  | USE |
-| 9 | last_consignment_time |  |  |  | USE |
-| 10 | reactivation_eligible |  |  |  | USE |
+| 8 | return_rate | % Trip FO tends to trip again within 45 days |  |  | USE |
+| 9 | last_consignment_time | datetime when last consignment was created |  |  | USE |
+| 10 | reactivation_eligible | Flag (1/0/0.5) if FO is eligible for reactivation |  |  | USE |
 
 ## 44_fact_cx_product_subscription_orders
 
