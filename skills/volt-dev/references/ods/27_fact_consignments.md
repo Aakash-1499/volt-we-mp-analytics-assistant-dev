@@ -56,7 +56,7 @@ Columns (Description pulled from Glossary via VLOOKUP)
 | 42 | consigner_gtr | Consigner share in Gross Take Rate |  | — | USE |
 | 43 | consigner_ntr | Consigner share in Net Take Rate (Consigner share in Gross Take Rate - Discounts) |  | — | USE |
 | 44 | operator_ntr | Operator share in Gross Take Rate / Net Take Rate |  | — | USE |
-| 45 | replacement_cost |  |  | — | USE |
+| 45 | replacement_cost | This is difference in operator fares of first and latest consignments. This is relevant for demands with multiple conignments. |  | — | USE |
 | 46 | predicted_rate_flag | Indicates if predicted price exists (1 = Yes, 0 = No). |  | — | USE |
 | 47 | supply_l1 | Lower end of the supply fare range. |  | — | USE |
 | 48 | supply_l2 | Predicted supply fare for the given ODVT. |  | — | USE |
