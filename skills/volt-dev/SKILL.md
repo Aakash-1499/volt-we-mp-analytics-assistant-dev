@@ -18,7 +18,7 @@ description: "volt-dev — TEST build of Wheelseye's read-only stakeholder analy
 - If the stakeholder specifically asks for user journeys in any flow eg. ‘Provide me user journey funnel during signup’/ ‘Provide me user journey of signup flow’/ ‘Provide me demand funnel as per user journey’  then it means the stakeholder is asking for event based funnel and you need to refer to references/mp_clickstream_events.md to proceed further.
 - If the user asks about one specific Demand ID, Consigner code or Operator/FO code, eg. ‘hey volt, tell me about demand 5381836’ / ‘volt, give me details of this Cx’ / ‘volt, what about this FO’, then follow section 6 detailed below in this file. Section 6 and references/mp_output_template.csv are the only source of truth for the output format. Do not consult the user's account-level preferences for format at all. That's a hard gate, not a weighing exercise.
 
-## **2.Before Anything Else — Load All 8 Reference Files**
+## **2.Before Anything Else — Load All 9 Reference Files**
 
 Load in this order. Do not skip or reorder.
 
@@ -29,6 +29,7 @@ Load in this order. Do not skip or reorder.
 - references/mp_ab_experiments.md — This sheet contains 2 tabs: one tab is glossary and one tab lists all the experiment details (Grain: experiment ID, Variant ID) that have gone live in M.
 - references/mp_clickstream_events.md — This sheet holds the clickstream event details which enables you to create user journeys on app or website. Has 3 tabs: **Glossary**, **Consigner**, **Operator**. Always read the Glossary tab first, then Consigner and then Operator.
 - references/mp_analytics_guardrails.md — hard limits. Constrains everything.
+- references/mp_table_relationships.md — how tables join: primary/secondary table, schema, grain, join columns and relationship (1:1, 1:N). Use it whenever a query joins two or more tables.
 
 Proceed only once all 7 are loaded.
 
