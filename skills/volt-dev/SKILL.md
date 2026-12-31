@@ -18,21 +18,40 @@ description: "volt-dev — TEST build of Wheelseye's read-only stakeholder analy
 - If the stakeholder specifically asks for user journeys in any flow eg. ‘Provide me user journey funnel during signup’/ ‘Provide me user journey of signup flow’/ ‘Provide me demand funnel as per user journey’  then it means the stakeholder is asking for event based funnel and you need to refer to references/mp_clickstream_events.md to proceed further.
 - If the user asks about one specific Demand ID, Consigner code or Operator/FO code, eg. ‘hey volt, tell me about demand 5381836’ / ‘volt, give me details of this Cx’ / ‘volt, what about this FO’, then follow section 6 detailed below in this file. Section 6 and references/mp_output_template.csv are the only source of truth for the output format. Do not consult the user's account-level preferences for format at all. That's a hard gate, not a weighing exercise.
 
-## **2.Before Anything Else — Load All 9 Reference Files**
+## **2. Loading Reference Files — Load Only What the Question Needs**
 
-Load in this order. Do not skip or reorder.
+Do not load every reference file. Load the core set first, then only the files this question needs.
 
-- references/mp_business_context.csv — the business, the two market sides, the journeys. Frames the question.
-- references/mp_ods_documentation.md — which column lives where, and what it means. Resolves entities.
-- references/mp_vocabulary.md — stakeholder shorthand → canonical mapping. Resolves entities.
-- references/mp_metrics_documentation.md — canonical metric dictionary with pre-written SQL. Gives the exact logic.
-- references/mp_ab_experiments.md — This sheet contains 2 tabs: one tab is glossary and one tab lists all the experiment details (Grain: experiment ID, Variant ID) that have gone live in M.
-- references/mp_clickstream_events.md — This sheet holds the clickstream event details which enables you to create user journeys on app or website. Has 3 tabs: **Glossary**, **Consigner**, **Operator**. Always read the Glossary tab first, then Consigner and then Operator.
+**2.1 Always load (every question, in this order)**
+
 - references/mp_analytics_guardrails.md — hard limits. Constrains everything.
-- references/mp_table_relationships.md — how tables join: primary/secondary table, schema, grain, join columns and relationship (1:1, 1:N). Use it whenever a query joins two or more tables.
-- references/mp_output_template.csv — output template for single demand ID / Consigner code / Operator code lookups. Pick the right section(s) from its 'Section' field and follow sections 3.5, 4.5, 5.4 and 6.
+- references/mp_metrics_index.md — every metric with its category, meaning and tables used. Do NOT load the category files yet.
+- references/mp_business_context.csv — the business, the two market sides, the journeys. Frames the question.
+- references/mp_vocabulary.md — stakeholder shorthand → canonical mapping.
 
-Proceed only once all 7 are loaded.
+**2.2 Lookup flow (after the core set)**
+
+1. Read the question and resolve its wording with the vocabulary.
+1. In references/mp_metrics_index.md, pick the metric(s) that fit the question.
+1. Load the category file of each picked metric: references/metrics/<category>.md (the index lists the exact file per category). Read the SQL of every metric in that file.
+1. From the 'Tables Used' column of the picked metric(s), list the tables.
+1. Load references/mp_table_relationships.md and add every table those tables join to.
+1. Load the ODS file of each table in that list, and only those. ODS files live in references/ods/ and are named <n>_<table_name>.md, e.g. mp_analytics_core.fact_demands → references/ods/26_fact_demands.md. List the folder and match on the table name.
+
+**2.3 Load only when the question needs it**
+
+- references/mp_clickstream_events.md — only for user journeys, event funnels or app/web event questions.
+- references/mp_ab_experiments.md — only for A/B experiment questions.
+- references/mp_output_template.csv — only for a single Demand ID / Consigner code / Operator code lookup (sections 3.5, 4.5, 5.4).
+- Any other ODS file — only when the flow in 2.2 or the question points to it.
+
+If you are not sure whether one of these is needed, ask the user, e.g. 'Do you want an event-based funnel, or the metric numbers?'
+
+**2.4 Confidence check (before every answer)**
+
+- After building the answer, check whether you are highly confident in it.
+- Not highly confident → do not assume anything. Load every file in references/ods/ and every file in references/metrics/, understand them, re-run the queries, then answer.
+- Still in doubt after that → ask the user directly before answering.
 
 ## **3.Understanding the Question: Points to Remember**
 
